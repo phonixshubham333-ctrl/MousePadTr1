@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Mousepad Designer</title>
+
+
+<!-- Bootstrap -->
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+/>
+
+<style>
+  body {
+    overflow-x: hidden;
+    background-color: #f9fafb;
+  }
+
+  .card-animate {
+    transition: all 0.3s ease;
+  }
+  .card-animate:hover {
+    box-shadow: 0 8px 25px rgba(109, 40, 217, 0.2);
+    transform: translateY(-5px);
+  }
+
+  .btn-purple {
+    background: #6d28d9;
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .btn-purple:hover {
+    background: #5b21b6;
+    transform: translateY(-1px);
+    box-shadow: 0px 8px 18px rgba(109, 40, 217, 0.3);
+  }
+
+  /* Mousepad Preview */
+  .mousepad-preview {
+    position: relative;
+    width: 540px;
+    height: 360px;
+    margin: 0 auto;
+    background-image: url("https://ik.imagekit.io/nyk7nt0gnr/Gemini_Generated_Image_q4jhsmq4jhsmq4jh.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px dashed #a78bfa;
+  }
+
+  .uploaded-design {
+    position: absolute;
+    top: 18%;
+    left: 12%;
+    width: 75%;
+    height: 65%;
+    object-fit: cover;
+    cursor: move;
+    border: 2px solid rgba(109, 40, 217, 0.3);
+    border-radius: 10px;
+    user-select: none;
+    touch-action: none;
+    transform-origin: center center;
+  }
+
+  .resize-handle {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #6d28d9;
+    border-radius: 50%;
+    bottom: 5px;
+    right: 5px;
+    cursor: nwse-resize;
+    z-index: 10;
+  }
+
+  .placeholder-box {
+    width: 100%;
+    min-height: 120px;
+    border: 2px dashed #a78bfa;
+    background-color: #f5f3ff;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    overflow: hidden;
+    padding: 10px;
+    margin-top: 15px;
+  }
+
+  .placeholder-box img {
+    width: 30%;
+    height: auto;
+    object-fit: contain;
+    margin: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .placeholder-box img:hover {
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    .mousepad-preview {
+      width: 90%;
+      height: auto;
+      aspect-ratio: 23 / 19;
+    }
+  }
+</style>
+
+
+  </head>
+
+  <body class="font-sans">
+    <div class="container py-5">
+      <div
+        class="bg-white p-5 rounded-xl shadow-md card-animate flex flex-col md:flex-row main-card items-center justify-between gap-8"
+      >
+        <!-- Left Section -->
+        <div
+          class="flex flex-col items-center justify-center text-center w-full md:w-1/2"
+        >
+          <!-- Mousepad Preview -->
+          <div class="mousepad-preview" id="mousepadPreview">
+            <img
+              id="uploadedImagePreview"
+              class="uploaded-design hidden"
+              alt="Preview Design"
+            />
+            <div id="resizeHandle" class="resize-handle hidden"></div>
+          </div>
+
+
+      <!-- Placeholder Thumbnails -->
+      <div class="placeholder-box mt-4" id="imagePlaceholder">
+        <p class="text-gray-500 text-center w-full">
+          Upload up to 3 images to preview below
+        </p>
+      </div>
+
+      <!-- Upload + Add Buttons -->
+      <div class="mt-4 flex gap-3 justify-center">
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/*"
+          multiple
+          class="hidden"
+        />
+        <button class="btn btn-purple px-4 py-2 rounded-xl" id="uploadBtn">
+          <i class="fa fa-upload me-2"></i> Upload Images
+        </button>
+        <button class="btn btn-purple px-4 py-2 rounded-xl" id="addImageBtn">
+          <i class="fa fa-plus me-2"></i> Add Image
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="text-center md:text-left w-full md:w-1/2">
+      <h2 class="text-2xl font-bold mb-2">Customizable Mousepad</h2>
+      <p class="text-xl font-semibold mb-3 text-gray-700">$9.99</p>
+      <p class="text-gray-600 mb-4">
+        Upload an image and adjust it freely to fit your mousepad area.
+        Resize or move your design as you like!
+      </p>
+
+      <button class="btn w-100 mt-3 btn-purple rounded-xl py-2">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="bg-white mt-6 p-5 rounded-xl shadow-md card-animate">
+    <h3 class="text-xl font-bold mb-3 text-gray-800">
+      Product Description
+    </h3>
+    <p class="text-gray-600 leading-relaxed">
+      This customizable mousepad has a 23cm x 19cm printable area — perfect
+      for personal use, gifts, or branding. Upload your favorite image and
+      preview it directly on the pad with resizing and drag controls.
+    </p>
+    <ul class="list-disc list-inside mt-3 text-gray-700">
+      <li>Material: Rubber base with cloth surface</li>
+      <li>Size: 23cm x 19cm</li>
+      <li>Non-slip base</li>
+      <li>High-quality full-color print</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script>
+  const uploadBtn = document.getElementById("uploadBtn");
+  const imageInput = document.getElementById("imageInput");
+  const imagePlaceholder = document.getElementById("imagePlaceholder");
+  const uploadedImagePreview = document.getElementById(
+    "uploadedImagePreview"
+  );
+  const resizeHandle = document.getElementById("resizeHandle");
+  const mousepadPreview = document.getElementById("mousepadPreview");
+
+  let isDragging = false;
+  let isResizing = false;
+  let startX, startY, startWidth, startHeight, startLeft, startTop;
+
+  // Upload button
+  uploadBtn.addEventListener("click", () => imageInput.click());
+
+  // Handle image uploads
+  imageInput.addEventListener("change", (e) => {
+    const files = Array.from(e.target.files).slice(0, 3);
+    imagePlaceholder.innerHTML = "";
+
+    if (files.length > 0) {
+      const firstFile = files[0];
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        uploadedImagePreview.src = event.target.result;
+        uploadedImagePreview.classList.remove("hidden");
+        resizeHandle.classList.remove("hidden");
+      };
+      reader.readAsDataURL(firstFile);
+    }
+
+    // Show thumbnails below
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = document.createElement("img");
+        img.src = event.target.result;
+        img.addEventListener("click", () => {
+          uploadedImagePreview.src = img.src;
+          uploadedImagePreview.classList.remove("hidden");
+          resizeHandle.classList.remove("hidden");
+        });
+        imagePlaceholder.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  // Drag functionality
+  uploadedImagePreview.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    const rect = uploadedImagePreview.getBoundingClientRect();
+    const parentRect = mousepadPreview.getBoundingClientRect();
+    startLeft = rect.left - parentRect.left;
+    startTop = rect.top - parentRect.top;
+    e.preventDefault();
+  });
+
+  resizeHandle.addEventListener("mousedown", (e) => {
+    isResizing = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    startWidth = uploadedImagePreview.offsetWidth;
+    startHeight = uploadedImagePreview.offsetHeight;
+    e.preventDefault();
+    e.stopPropagation();
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (isDragging) {
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      uploadedImagePreview.style.left = `${startLeft + dx}px`;
+      uploadedImagePreview.style.top = `${startTop + dy}px`;
+    } else if (isResizing) {
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      uploadedImagePreview.style.width = `${startWidth + dx}px`;
+      uploadedImagePreview.style.height = `${startHeight + dy}px`;
+    }
+  });
+
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+    isResizing = false;
+  });
+</script>
+
+
+  </body>
+</html>
